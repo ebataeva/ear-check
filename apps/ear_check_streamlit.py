@@ -140,55 +140,103 @@ st.caption(
 )
 
 with st.expander("About this project", expanded=False):
+    st.markdown("### What is this?")
     st.markdown(
-        """
-### What is this?
+        "I'm building a **loop coach for an electric cellist** — "
+        "a tool where you type a chord progression, pick a mood, "
+        "and it generates playable cello loop ideas, each one "
+        "explained with the music theory behind *why* it works."
+    )
+    st.info(
+        "**The vision:** open the app, get a fresh loop idea in seconds, "
+        "hear it, then take it to your looper and play. "
+        "No more staring at a blank loop station."
+    )
 
-I'm building a **loop coach for an electric cellist** — a tool
-where you type a chord progression (e.g. Am–F–C–G), pick a mood,
-and it generates playable cello loop ideas, each one explained
-with the music theory behind *why* it works.
+    st.markdown("### Roadmap")
+    stage1, stage2, stage3, stage4 = st.columns(4)
+    with stage1:
+        st.markdown(
+            "<div style='text-align:center;font-size:2em'>"
+            "<span style='font-size:1.8em'>1</span><br>"
+            "<b>Cello</b><br>"
+            "<small>Ostinato loop<br>foundations</small>"
+            "</div>",
+            unsafe_allow_html=True,
+        )
+    with stage2:
+        st.markdown(
+            "<div style='text-align:center;font-size:2em'>"
+            "<span style='font-size:1.8em'>2</span><br>"
+            "<b>Violin duet</b><br>"
+            "<small>Counter-line<br>over the cello</small>"
+            "</div>",
+            unsafe_allow_html=True,
+        )
+    with stage3:
+        st.markdown(
+            "<div style='text-align:center;font-size:2em'>"
+            "<span style='font-size:1.8em'>3</span><br>"
+            "<b>Drum machine</b><br>"
+            "<small>Rhythmic layer<br>completes the loop</small>"
+            "</div>",
+            unsafe_allow_html=True,
+        )
+    with stage4:
+        st.markdown(
+            "<div style='text-align:center;font-size:2em'>"
+            "<span style='font-size:1.8em'>4</span><br>"
+            "<b>Record & feedback</b><br>"
+            "<small>Play in, get analysis<br>on intonation & timing</small>"
+            "</div>",
+            unsafe_allow_html=True,
+        )
 
-The vision: you open the app before a practice session, get a
-fresh loop idea in seconds, hear it in the browser, then take it
-to your looper and play. No more staring at a blank loop station
-wondering what to put on track 1.
+    st.caption("*Right now: Phase 2.5 — cello only, two presets.*")
 
-### Where it's going
+    st.markdown("### Two presets so far")
+    preset_left, preset_right = st.columns(2)
+    with preset_left:
+        st.markdown(
+            "<div style='background:#1a1a2e;padding:16px;border-radius:12px;"
+            "border-left:4px solid #6c63ff'>"
+            "<b>dark trip-hop</b><br>"
+            "<small>Slow, spacious, low-register ostinato<br>"
+            "72 bpm &middot; 4/4</small>"
+            "</div>",
+            unsafe_allow_html=True,
+        )
+    with preset_right:
+        st.markdown(
+            "<div style='background:#1a1a2e;padding:16px;border-radius:12px;"
+            "border-left:4px solid #ff6b6b'>"
+            "<b>driving cinematic</b><br>"
+            "<small>Fast, motoric, mid-register pulse<br>"
+            "130 bpm &middot; 4/4</small>"
+            "</div>",
+            unsafe_allow_html=True,
+        )
 
-- **Cello** — the core: monophonic ostinato lines as loop foundations
-- **Violin duet** — second layer: the tool will suggest a violin
-  counter-line that works with the cello part
-- **Drum machine** — rhythmic layer to complete the loop
-- **Record & get feedback** — play into the app, get analysis on
-  intonation, timing, and suggestions for improvement
+    st.markdown("### Why this ear check?")
+    st.markdown(
+        "The engine can produce notes, but I have no way to measure "
+        "whether the output actually *sounds* like the harmony is changing. "
+        "A machine checks that the right pitch classes appear in each bar — "
+        "but only a musician's ear can tell whether the transition feels "
+        "**musical or mechanical**."
+    )
+    st.success(
+        "Your ratings will tell me exactly which chord boundaries need "
+        "better voice-leading, smoother register choices, or more "
+        "expressive chord-tone distribution."
+    )
 
-Right now it's early: only cello, only two rhythmic presets.
-
-### The two presets so far
-
-- **dark trip-hop** — slow, spacious, low-register ostinato (72 bpm)
-- **driving cinematic** — fast, motoric, mid-register pulse (130 bpm)
-
-### Why this ear check?
-
-This is **Phase 2.5**. The engine can produce notes, but I have no
-way to measure whether the output actually *sounds* like the harmony
-is changing. A machine can check that the right pitch classes appear
-in each bar — but only a musician's ear can tell whether the
-transition feels musical or mechanical.
-
-Your ratings will directly tell me which chord boundaries need
-better voice-leading, smoother register choices, or more expressive
-chord-tone distribution.
-
-### What happens next?
-
-I'll tune the engine based on the weak or missing transitions you
-flag. The goal: sketch a progression → hear a musically plausible
-cello line instantly — a starting point for real writing and
-looping, not a finished piece.
-        """
+    st.markdown("### What happens next?")
+    st.markdown(
+        "I'll tune the engine based on the weak or missing transitions "
+        "you flag. **The goal: sketch a progression, hear a musically "
+        "plausible cello line instantly** — a starting point for real "
+        "writing and looping, not a finished piece."
     )
 
 with st.expander("Your task", expanded=True):
