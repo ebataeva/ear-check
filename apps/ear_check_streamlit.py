@@ -144,29 +144,39 @@ with st.expander("About this project", expanded=False):
         """
 ### What is this?
 
-A generative tool that creates **cello patterns from chord progressions** —
-an «endless cello sketchbook» where you give it chords (e.g. Am–F–C–G)
-and it improvises a repeating line shaped by those harmonies.
+I'm building a **loop coach for an electric cellist** — a tool
+where you type a chord progression (e.g. Am–F–C–G), pick a mood,
+and it generates playable cello loop ideas, each one explained
+with the music theory behind *why* it works.
 
-### How it works
+The vision: you open the app before a practice session, get a
+fresh loop idea in seconds, hear it in the browser, then take it
+to your looper and play. No more staring at a blank loop station
+wondering what to put on track 1.
 
-The engine takes a chord progression, extracts the chord tones
-(e.g. Am → A, C, E), and generates a monophonic cello line that
-cycles through those tones according to a rhythmic preset. Each
-preset defines tempo, rhythm pattern, register, and articulation
-style — like a tiny «personality» for the cello.
+### Where it's going
 
-Right now there are two presets:
-- **dark trip-hop** — slow, spacious, low-register ostinato
-- **driving cinematic** — fast, motoric, mid-register pulse
+- **Cello** — the core: monophonic ostinato lines as loop foundations
+- **Violin duet** — second layer: the tool will suggest a violin
+  counter-line that works with the cello part
+- **Drum machine** — rhythmic layer to complete the loop
+- **Record & get feedback** — play into the app, get analysis on
+  intonation, timing, and suggestions for improvement
+
+Right now it's early: only cello, only two rhythmic presets.
+
+### The two presets so far
+
+- **dark trip-hop** — slow, spacious, low-register ostinato (72 bpm)
+- **driving cinematic** — fast, motoric, mid-register pulse (130 bpm)
 
 ### Why this ear check?
 
-This is **Phase 2.5** of development. The engine can produce notes,
-but I have no way to measure whether the output actually *sounds*
-like the harmony is changing. A machine can check that the right
-pitch classes appear in each bar — but only a musician's ear can
-tell whether the transition feels musical or mechanical.
+This is **Phase 2.5**. The engine can produce notes, but I have no
+way to measure whether the output actually *sounds* like the harmony
+is changing. A machine can check that the right pitch classes appear
+in each bar — but only a musician's ear can tell whether the
+transition feels musical or mechanical.
 
 Your ratings will directly tell me which chord boundaries need
 better voice-leading, smoother register choices, or more expressive
@@ -174,11 +184,10 @@ chord-tone distribution.
 
 ### What happens next?
 
-After this ear check, I'll tune the engine based on the weak or
-missing transitions you flag. The goal is a tool that eventually
-lets a composer sketch a progression and immediately hear a
-musically plausible cello line — as a starting point for real
-writing, not a finished piece.
+I'll tune the engine based on the weak or missing transitions you
+flag. The goal: sketch a progression → hear a musically plausible
+cello line instantly — a starting point for real writing and
+looping, not a finished piece.
         """
     )
 
