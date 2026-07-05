@@ -108,8 +108,8 @@ def _rating_payload() -> dict[str, object]:
         transition_ratings = {}
         for index in range(len(chords) - 1):
             key = _case_key(case, f"transition:{index}")
-            transition_ratings[f"{chords[index].name}->{chords[index + 1].name}"] = st.session_state.get(
-                key, "Not checked"
+            transition_ratings[f"{chords[index].name}->{chords[index + 1].name}"] = (
+                st.session_state.get(key, "Not checked")
             )
         cases.append(
             {
@@ -117,7 +117,9 @@ def _rating_payload() -> dict[str, object]:
                 "progression": case.progression,
                 "preset": case.preset_name,
                 "seed": case.seed,
-                "overall": st.session_state.get(_case_key(case, "overall"), "Not checked"),
+                "overall": st.session_state.get(
+                    _case_key(case, "overall"), "Not checked"
+                ),
                 "transitions": transition_ratings,
                 "notes": st.session_state.get(_case_key(case, "notes"), ""),
             }
@@ -136,6 +138,49 @@ st.title("Progression Ear Check")
 st.caption(
     "A short listening test for an early cello-pattern generator. The goal is to judge whether chord changes are audible, not whether the music is release-ready."
 )
+
+with st.expander("About this project", expanded=False):
+    st.markdown(
+        """
+### What is this?
+
+A generative tool that creates **cello patterns from chord progressions** —
+an «endless cello sketchbook» where you give it chords (e.g. Am–F–C–G)
+and it improvises a repeating line shaped by those harmonies.
+
+### How it works
+
+The engine takes a chord progression, extracts the chord tones
+(e.g. Am → A, C, E), and generates a monophonic cello line that
+cycles through those tones according to a rhythmic preset. Each
+preset defines tempo, rhythm pattern, register, and articulation
+style — like a tiny «personality» for the cello.
+
+Right now there are two presets:
+- **dark trip-hop** — slow, spacious, low-register ostinato
+- **driving cinematic** — fast, motoric, mid-register pulse
+
+### Why this ear check?
+
+This is **Phase 2.5** of development. The engine can produce notes,
+but I have no way to measure whether the output actually *sounds*
+like the harmony is changing. A machine can check that the right
+pitch classes appear in each bar — but only a musician's ear can
+tell whether the transition feels musical or mechanical.
+
+Your ratings will directly tell me which chord boundaries need
+better voice-leading, smoother register choices, or more expressive
+chord-tone distribution.
+
+### What happens next?
+
+After this ear check, I'll tune the engine based on the weak or
+missing transitions you flag. The goal is a tool that eventually
+lets a composer sketch a progression and immediately hear a
+musically plausible cello line — as a starting point for real
+writing, not a finished piece.
+        """
+    )
 
 with st.expander("Your task", expanded=True):
     st.write(
@@ -197,7 +242,9 @@ with left:
 
 with right:
     st.subheader("Decision")
-    st.write("Rate the selected example as a whole after checking its individual boundaries.")
+    st.write(
+        "Rate the selected example as a whole after checking its individual boundaries."
+    )
     st.radio(
         "Overall result for this example",
         RATING_OPTIONS,
@@ -214,7 +261,11 @@ with right:
     st.write("Files")
     _render_download(case.audio_path, "Download WAV", "audio/wav")
     _render_download(case.midi_path, "Download MIDI", "audio/midi")
-    _render_download(case.musicxml_path, "Download MusicXML", "application/vnd.recordare.musicxml+xml")
+    _render_download(
+        case.musicxml_path,
+        "Download MusicXML",
+        "application/vnd.recordare.musicxml+xml",
+    )
     _render_download(case.mscz_path, "Download MSCZ", "application/vnd.musescore")
 
 st.divider()
